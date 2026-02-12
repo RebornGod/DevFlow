@@ -1,0 +1,2858 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DevFlow · Образовательный хаб веб-разработчика</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Базовые переменные */
+    :root {
+      --primary: #6366f1;
+      --primary-dark: #4f46e5;
+      --primary-light: #818cf8;
+      --secondary: #ec4899;
+      --accent: #06b6d4;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --dark: #0f172a;
+      --dark-light: #1e293b;
+      --light: #f8fafc;
+      --gray: #94a3b8;
+      --gray-dark: #475569;
+      
+      /* Градиенты */
+      --gradient-primary: linear-gradient(135deg, var(--primary), var(--secondary));
+      --gradient-accent: linear-gradient(135deg, var(--accent), var(--primary-light));
+      --gradient-dark: linear-gradient(135deg, var(--dark), var(--dark-light));
+      --gradient-glass: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+      --gradient-success: linear-gradient(135deg, var(--success), #34d399);
+      
+      /* Эффекты стекла */
+      --glass-bg: rgba(255, 255, 255, 0.05);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      --glass-blur: blur(20px) saturate(180%);
+      
+      /* Анимации */
+      --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-quick: all 0.2s ease;
+    }
+
+    /* Тёмная тема по умолчанию */
+    body {
+      background: var(--gradient-dark);
+      color: var(--light);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    /* Жидкое стекло - основной эффект */
+    .liquid-glass {
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      box-shadow: var(--glass-shadow);
+      transition: var(--transition-smooth);
+    }
+
+    .liquid-glass-hover:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Анимированный градиентный фон */
+    .animated-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .gradient-circle {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.3;
+      animation: float 15s infinite ease-in-out;
+    }
+
+    .gradient-1 {
+      width: 500px;
+      height: 500px;
+      background: var(--primary);
+      top: -200px;
+      left: -200px;
+      animation-delay: 0s;
+    }
+
+    .gradient-2 {
+      width: 400px;
+      height: 400px;
+      background: var(--secondary);
+      bottom: -150px;
+      right: -100px;
+      animation-delay: 5s;
+    }
+
+    .gradient-3 {
+      width: 300px;
+      height: 300px;
+      background: var(--accent);
+      top: 50%;
+      left: 80%;
+      animation-delay: 10s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -30px) scale(1.1); }
+      66% { transform: translate(-20px, 20px) scale(0.9); }
+    }
+
+    /* Хедер */
+    header {
+      padding: 1.5rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .header-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      font-size: 1.75rem;
+      font-weight: 700;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      transition: var(--transition-quick);
+    }
+
+    .logo:hover {
+      transform: scale(1.05);
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--gradient-primary);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.2rem;
+    }
+
+    /* Навигация */
+    nav {
+      display: flex;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      padding: 0.5rem;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      padding: 0.75rem 1.5rem;
+      text-decoration: none;
+      color: var(--gray);
+      font-weight: 500;
+      border-radius: 12px;
+      transition: var(--transition-quick);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      position: relative;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .nav-link::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: var(--gradient-primary);
+      opacity: 0.1;
+      transition: left 0.3s ease;
+    }
+
+    .nav-link:hover::before {
+      left: 0;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: white;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-link.active {
+      background: var(--gradient-primary);
+      color: white;
+      box-shadow: 0 4px 20px rgba(99, 102, 241, 0.3);
+    }
+
+    /* Кнопки */
+    .btn {
+      padding: 0.875rem 1.75rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.6s ease;
+    }
+
+    .btn:hover::after {
+      left: 100%;
+    }
+
+    .btn-primary {
+      background: var(--gradient-primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(99, 102, 241, 0.4);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .btn-success {
+      background: var(--gradient-success);
+      color: white;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: white;
+    }
+
+    .btn-premium {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: #1f2937;
+      font-weight: 700;
+    }
+
+    .btn-premium:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(245, 158, 11, 0.4);
+    }
+
+    /* Индикатор плана пользователя */
+    .plan-indicator {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.5rem 1.25rem;
+      border-radius: 40px;
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .plan-indicator-premium {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.2), rgba(245, 158, 11, 0.2));
+      border-color: rgba(245, 158, 11, 0.3);
+      color: #fbbf24;
+    }
+
+    .plan-indicator-free {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.1);
+      color: var(--gray);
+    }
+
+    /* Основной контент */
+    main {
+      max-width: 1400px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+      min-height: 70vh;
+    }
+
+    .hero-section {
+      text-align: center;
+      padding: 4rem 1rem;
+      margin-bottom: 3rem;
+    }
+
+    .hero-title {
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, var(--primary-light), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      line-height: 1.2;
+    }
+
+    .hero-subtitle {
+      font-size: 1.25rem;
+      color: var(--gray);
+      max-width: 600px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.6;
+    }
+
+    /* Сетка карточек */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 1.75rem;
+      margin: 2rem 0;
+    }
+
+    /* Карточки курсов */
+    .course-card {
+      padding: 2rem;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .course-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      transition: left 0.6s ease;
+    }
+
+    .course-card:hover::before {
+      left: 100%;
+    }
+
+    .course-badge {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      z-index: 2;
+      white-space: nowrap;
+    }
+
+    .badge-premium {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: #1f2937;
+    }
+
+    .badge-free {
+      background: var(--gradient-success);
+      color: white;
+    }
+
+    .badge-completed {
+      background: var(--gradient-success);
+      color: white;
+      left: 1rem !important;
+      right: auto !important;
+    }
+
+    .course-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      font-size: 1.5rem;
+      color: white;
+    }
+
+    .course-icon.html { background: linear-gradient(135deg, #e34c26, #f06529); }
+    .course-icon.css { background: linear-gradient(135deg, #264de4, #2965f1); }
+    .course-icon.js { background: linear-gradient(135deg, #f0db4f, #f7df1e); color: #323330; }
+    .course-icon.react { background: linear-gradient(135deg, #61dafb, #00d8ff); }
+    .course-icon.ts { background: linear-gradient(135deg, #007acc, #3178c6); }
+    .course-icon.node { background: linear-gradient(135deg, #68a063, #339933); }
+
+    .course-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      line-height: 1.3;
+    }
+
+    .course-description {
+      color: var(--gray);
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+      flex-grow: 1;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+    }
+
+    .progress-container {
+      margin: 1.5rem 0;
+    }
+
+    .progress-bar {
+      height: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--gradient-primary);
+      border-radius: 3px;
+      transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .progress-text {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      color: var(--gray);
+      margin-top: 0.5rem;
+    }
+
+    /* Видео карточки */
+    .video-card {
+      padding: 1.5rem;
+      cursor: pointer;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .video-player {
+      width: 100%;
+      aspect-ratio: 16/9;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--dark-light);
+      position: relative;
+      margin-bottom: 1.5rem;
+    }
+
+    .video-thumbnail {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .video-card:hover .video-thumbnail {
+      transform: scale(1.05);
+    }
+
+    .play-button {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 60px;
+      height: 60px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-size: 1.5rem;
+      transition: var(--transition-quick);
+      z-index: 2;
+      cursor: pointer;
+    }
+
+    .video-card:hover .play-button {
+      background: white;
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+
+    /* Статистика профиля */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .stat-card {
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+
+    /* Модальные окна */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 1rem;
+    }
+
+    .modal-content {
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 2.5rem;
+      animation: modalAppear 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    @keyframes modalAppear {
+      from {
+        opacity: 0;
+        transform: scale(0.9) translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .modal-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+
+    .close-button {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: white;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition-quick);
+    }
+
+    .close-button:hover {
+      background: rgba(255, 255, 255, 0.15);
+      transform: rotate(90deg);
+    }
+
+    /* Видео плеер */
+    .video-modal {
+      max-width: 900px !important;
+      width: 90%;
+    }
+
+    .video-player-container {
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: #000;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .video-controls {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.7));
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .video-player-container:hover .video-controls {
+      opacity: 1;
+    }
+
+    .video-control-btn {
+      background: rgba(255,255,255,0.2);
+      border: none;
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition-quick);
+    }
+
+    .video-control-btn:hover {
+      background: rgba(255,255,255,0.3);
+      transform: scale(1.1);
+    }
+
+    .video-progress {
+      flex-grow: 1;
+      height: 4px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 2px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .video-progress-bar {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.1s linear;
+    }
+
+    .video-time {
+      color: white;
+      font-size: 0.9rem;
+      min-width: 100px;
+      text-align: center;
+    }
+
+    .video-info {
+      padding: 1rem;
+    }
+
+    /* Формы */
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: var(--gray);
+      font-weight: 500;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 1rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      color: white;
+      font-family: inherit;
+      font-size: 1rem;
+      transition: var(--transition-quick);
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin: 1.5rem 0;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+      margin-top: 0.25rem;
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      accent-color: var(--primary);
+    }
+
+    .checkbox-label {
+      flex: 1;
+      font-size: 0.9rem;
+      color: var(--gray);
+      line-height: 1.4;
+    }
+
+    .checkbox-label a {
+      color: var(--primary-light);
+      text-decoration: none;
+    }
+
+    .checkbox-label a:hover {
+      text-decoration: underline;
+    }
+
+    /* Аватары пользователей */
+    .user-avatar {
+      width: 45px;
+      height: 45px;
+      border-radius: 12px;
+      background: var(--gradient-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: white;
+      cursor: pointer;
+      transition: var(--transition-quick);
+      flex-shrink: 0;
+    }
+
+    .user-avatar:hover {
+      transform: scale(1.1);
+    }
+
+    /* Уведомления — исправлено: top увеличен, чтобы не перекрывать кнопку профиля */
+    .notification {
+      position: fixed;
+      top: 5rem; /* Было 1rem, теперь ниже, чтобы не мешать открытию профиля */
+      right: 1rem;
+      padding: 1rem 1.5rem;
+      border-radius: 12px;
+      background: var(--gradient-success);
+      color: white;
+      display: none;
+      align-items: center;
+      gap: 0.75rem;
+      z-index: 3000;
+      animation: slideIn 0.3s ease;
+      max-width: 400px;
+      box-shadow: 0 4px 20px rgba(16, 185, 129, 0.3);
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    /* Табы */
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 0.5rem;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      flex-wrap: wrap;
+    }
+
+    .tab {
+      padding: 0.75rem 1.5rem;
+      border-radius: 12px;
+      background: none;
+      border: none;
+      color: var(--gray);
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition-quick);
+      white-space: nowrap;
+    }
+
+    .tab:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+    }
+
+    .tab.active {
+      background: var(--gradient-primary);
+      color: white;
+    }
+
+    .tab-content {
+      transition: opacity 0.3s ease;
+    }
+
+    /* Футер */
+    footer {
+      margin-top: 4rem;
+      padding: 3rem 2rem;
+      text-align: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin: 2rem 0;
+      flex-wrap: wrap;
+    }
+
+    .footer-link {
+      color: var(--gray);
+      text-decoration: none;
+      transition: var(--transition-quick);
+    }
+
+    .footer-link:hover {
+      color: white;
+    }
+
+    /* Страница о нас */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+
+    .team-card {
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .team-avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 20px;
+      background: var(--gradient-primary);
+      margin: 0 auto 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 700;
+      color: white;
+    }
+
+    /* Страница подписки */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+
+    .pricing-card {
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pricing-card.featured {
+      border: 2px solid var(--primary);
+    }
+
+    .pricing-badge {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      padding: 0.5rem 1rem;
+      background: var(--gradient-primary);
+      color: white;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .pricing-price {
+      font-size: 3rem;
+      font-weight: 800;
+      margin: 1.5rem 0;
+    }
+
+    .pricing-price .period {
+      font-size: 1rem;
+      color: var(--gray);
+    }
+
+    /* Прогресс страница */
+    #coursesProgress .course-progress-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .course-progress-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .course-progress-info {
+      flex-grow: 1;
+    }
+
+    .course-progress-title {
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    /* Улучшения для адаптивности */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .search-container {
+      position: relative;
+      width: 300px;
+      max-width: 100%;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gray);
+      pointer-events: none;
+    }
+
+    /* Адаптивность */
+    @media (max-width: 1024px) {
+      .hero-title {
+        font-size: 2.75rem;
+      }
+      
+      .grid {
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      }
+      
+      .section-title {
+        font-size: 2rem;
+      }
+      
+      .video-modal {
+        max-width: 95% !important;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header-content {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      
+      nav {
+        width: 100%;
+        overflow-x: auto;
+        padding: 0.5rem;
+        justify-content: center;
+      }
+      
+      .nav-link {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+      }
+      
+      .hero-title {
+        font-size: 2.25rem;
+      }
+      
+      .hero-section {
+        padding: 2rem 1rem;
+      }
+      
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .section-header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      
+      .search-container {
+        width: 100%;
+      }
+      
+      .video-modal .modal-content {
+        padding: 1rem;
+      }
+      
+      .video-controls {
+        opacity: 1 !important;
+        padding: 0.5rem;
+      }
+      
+      .video-time {
+        min-width: 80px;
+        font-size: 0.8rem;
+      }
+      
+      /* На мобильных уведомление тоже опускаем */
+      .notification {
+        top: 6rem;
+        right: 0.5rem;
+        left: 0.5rem;
+        max-width: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      main {
+        padding: 0 1rem;
+      }
+      
+      header {
+        padding: 1rem;
+      }
+      
+      .hero-title {
+        font-size: 1.875rem;
+      }
+      
+      .btn {
+        width: 100%;
+        margin-bottom: 0.5rem;
+      }
+      
+      .modal-content {
+        padding: 1.5rem;
+      }
+      
+      .course-card, .video-card, .pricing-card {
+        padding: 1.5rem;
+      }
+      
+      .footer-links {
+        gap: 1rem;
+      }
+      
+      .video-player-container {
+        aspect-ratio: 16/9;
+      }
+      
+      .notification {
+        top: 7rem;
+      }
+    }
+
+    /* Специальные эффекты */
+    .sparkle {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 50%;
+      filter: blur(2px);
+      animation: sparkle 2s infinite;
+      pointer-events: none;
+    }
+
+    @keyframes sparkle {
+      0%, 100% { opacity: 0; transform: scale(0); }
+      50% { opacity: 1; transform: scale(1); }
+    }
+
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      transform: scale(0);
+      animation: ripple 0.6s linear;
+      pointer-events: none;
+    }
+
+    @keyframes ripple {
+      to {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
+
+    /* Улучшения для текста */
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 0;
+      overflow-wrap: break-word;
+    }
+
+    p {
+      overflow-wrap: break-word;
+    }
+
+    /* Полоса прокрутки */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 5px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--primary);
+      border-radius: 5px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Улучшения для состояний */
+    .btn:disabled,
+    .btn[disabled] {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    .btn:disabled:hover,
+    .btn[disabled]:hover {
+      transform: none !important;
+      box-shadow: none !important;
+    }
+
+    /* Анимации загрузки */
+    .loading {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 1s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    /* Индикатор загрузки видео */
+    .video-loading {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: white;
+      font-size: 1.5rem;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Анимированный фон -->
+  <div class="animated-bg">
+    <div class="gradient-circle gradient-1"></div>
+    <div class="gradient-circle gradient-2"></div>
+    <div class="gradient-circle gradient-3"></div>
+  </div>
+
+  <!-- Хедер -->
+  <header class="liquid-glass">
+    <div class="header-content">
+      <a href="#" class="logo" onclick="showSection('home'); return false;">
+        <div class="logo-icon">
+          <i class="fas fa-code"></i>
+        </div>
+        DevFlow
+      </a>
+      
+      <nav>
+        <a href="#" class="nav-link active" onclick="showSection('home'); return false;">
+          <i class="fas fa-home"></i> Главная
+        </a>
+        <a href="#" class="nav-link" onclick="showSection('courses'); return false;">
+          <i class="fas fa-graduation-cap"></i> Курсы
+        </a>
+        <a href="#" class="nav-link" onclick="showSection('videos'); return false;">
+          <i class="fas fa-play-circle"></i> Видео
+        </a>
+        <a href="#" class="nav-link" onclick="showSection('subscription'); return false;">
+          <i class="fas fa-crown"></i> Подписка
+        </a>
+        <a href="#" class="nav-link" onclick="showSection('about'); return false;">
+          <i class="fas fa-info-circle"></i> О нас
+        </a>
+        <a href="#" class="nav-link" onclick="showSection('progress'); return false;">
+          <i class="fas fa-chart-line"></i> Прогресс
+        </a>
+      </nav>
+      
+      <div id="authButtons" style="display: flex; gap: 0.75rem; align-items: center;">
+        <button class="btn btn-secondary" onclick="showModal('loginModal')">
+          <i class="fas fa-sign-in-alt"></i> Войти
+        </button>
+        <button class="btn btn-primary" onclick="showModal('registerModal')">
+          <i class="fas fa-user-plus"></i> Регистрация
+        </button>
+      </div>
+      
+      <div id="userInfo" style="display: none; align-items: center; gap: 1rem;">
+        <div id="planIndicator" class="plan-indicator plan-indicator-free">
+          <i class="fas fa-user"></i> Бесплатный план
+        </div>
+        <div class="user-avatar" onclick="showModal('profileModal')" id="userAvatar">А</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Главная страница -->
+  <main>
+    <!-- Приветствие -->
+    <section id="home" class="hero-section">
+      <h1 class="hero-title">Стань востребованным веб-разработчиком</h1>
+      <p class="hero-subtitle">
+        Современные курсы по веб-разработке с интерактивным прогрессом, 
+        практическими заданиями и поддержкой опытных разработчиков
+      </p>
+      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <button class="btn btn-primary" onclick="showSection('courses')">
+          <i class="fas fa-rocket"></i> Начать обучение
+        </button>
+        <button class="btn btn-secondary" onclick="showSection('subscription')">
+          <i class="fas fa-crown"></i> Премиум доступ
+        </button>
+        <button class="btn btn-success" onclick="startDemo()">
+          <i class="fas fa-play"></i> Попробовать демо
+        </button>
+      </div>
+    </section>
+
+    <!-- Курсы -->
+    <section id="courses" style="display: none;">
+      <div class="section-header">
+        <h1 class="section-title">Библиотека курсов</h1>
+        <div class="search-container">
+          <i class="fas fa-search search-icon"></i>
+          <input type="text" class="form-input" placeholder="Поиск курсов..." id="courseSearch" 
+                 oninput="filterCourses()" style="padding-left: 3rem;">
+        </div>
+      </div>
+      <div class="grid" id="coursesGrid"></div>
+    </section>
+
+    <!-- Видео -->
+    <section id="videos" style="display: none;">
+      <div class="section-header">
+        <h1 class="section-title">Видео-уроки</h1>
+      </div>
+      <div class="grid" id="videosGrid"></div>
+    </section>
+
+    <!-- Подписка -->
+    <section id="subscription" style="display: none;">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">Премиум подписка</h1>
+          <p style="color: var(--gray); font-size: 1.1rem;">
+            Откройте доступ ко всем возможностям платформы
+          </p>
+        </div>
+      </div>
+      <div class="pricing-grid" id="pricingGrid"></div>
+    </section>
+
+    <!-- О нас -->
+    <section id="about" style="display: none;">
+      <h1 class="section-title">О нас</h1>
+      <div class="liquid-glass" style="padding: 2rem; margin-bottom: 3rem;">
+        <h2 style="font-size: 2rem; margin-bottom: 1rem; color: white;">Наша миссия</h2>
+        <p style="color: var(--gray); font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem;">
+          Мы создаем образовательную платформу нового поколения, где каждый может стать 
+          профессиональным веб-разработчиком. Наша цель — сделать обучение программированию 
+          доступным, интересным и эффективным.
+        </p>
+        <h2 style="font-size: 2rem; margin-bottom: 1rem; color: white;">Наша команда</h2>
+        <div class="team-grid" id="teamGrid"></div>
+      </div>
+    </section>
+
+    <!-- Прогресс -->
+    <section id="progress" style="display: none;">
+      <h1 class="section-title">Мой прогресс</h1>
+      <div class="stats-grid" id="statsGrid"></div>
+      <div class="liquid-glass" style="padding: 2rem; margin-top: 2rem;">
+        <h2 style="margin-bottom: 1.5rem; color: white;">Прогресс по курсам</h2>
+        <div id="coursesProgress"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Модальное окно входа -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal-content liquid-glass">
+      <div class="modal-header">
+        <h2 class="modal-title">Вход в аккаунт</h2>
+        <button class="close-button" onclick="closeModal('loginModal')">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <form id="loginForm">
+        <div class="form-group">
+          <label class="form-label">Email или имя пользователя</label>
+          <input type="text" class="form-input" placeholder="Введите email или имя пользователя" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Пароль</label>
+          <input type="password" class="form-input" placeholder="Введите пароль" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">
+          <i class="fas fa-sign-in-alt"></i> Войти
+        </button>
+      </form>
+      <div style="text-align: center; margin-top: 1.5rem; color: var(--gray);">
+        Нет аккаунта? 
+        <a href="#" onclick="closeModal('loginModal'); showModal('registerModal'); return false;" 
+           style="color: var(--primary-light); text-decoration: none;">
+          Зарегистрироваться
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно регистрации -->
+  <div class="modal-overlay" id="registerModal">
+    <div class="modal-content liquid-glass">
+      <div class="modal-header">
+        <h2 class="modal-title">Создание аккаунта</h2>
+        <button class="close-button" onclick="closeModal('registerModal')">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <form id="registerForm">
+        <div class="form-group">
+          <label class="form-label">Имя и фамилия</label>
+          <input type="text" class="form-input" placeholder="Введите ваше имя" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" placeholder="Введите ваш email" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Пароль</label>
+          <input type="password" class="form-input" placeholder="Создайте надежный пароль" required>
+        </div>
+        <div class="checkbox-group">
+          <input type="checkbox" id="terms" required>
+          <label for="terms" class="checkbox-label">
+            Я согласен с <a href="#" onclick="openExternalLink('https://policies.google.com/terms?hl=ru')">условиями использования</a> и 
+            <a href="#" onclick="openExternalLink('https://policies.google.com/privacy?hl=ru')">политикой конфиденциальности</a>
+          </label>
+        </div>
+        <div class="checkbox-group">
+          <input type="checkbox" id="newsletter">
+          <label for="newsletter" class="checkbox-label">
+            Хочу получать новости о новых курсах и акциях
+          </label>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">
+          <i class="fas fa-user-plus"></i> Создать аккаунт
+        </button>
+      </form>
+      <div style="text-align: center; margin-top: 1.5rem; color: var(--gray);">
+        Уже есть аккаунт? 
+        <a href="#" onclick="closeModal('registerModal'); showModal('loginModal'); return false;" 
+           style="color: var(--primary-light); text-decoration: none;">
+          Войти
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно профиля -->
+  <div class="modal-overlay" id="profileModal">
+    <div class="modal-content liquid-glass">
+      <div class="modal-header">
+        <h2 class="modal-title">Мой профиль</h2>
+        <button class="close-button" onclick="closeModal('profileModal')">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div style="text-align: center; margin-bottom: 2rem;">
+        <div class="user-avatar" style="width: 80px; height: 80px; margin: 0 auto 1rem; font-size: 1.5rem;" id="profileAvatar">А</div>
+        <h3 id="profileName" style="margin-bottom: 0.5rem;">Гость</h3>
+        <div class="badge-premium" style="display: inline-block; padding: 0.5rem 1rem; border-radius: 20px; display: none;" id="profileBadge">
+          <i class="fas fa-crown"></i> Премиум
+        </div>
+      </div>
+      <div class="tabs" style="margin-bottom: 2rem;">
+        <button class="tab active" onclick="showProfileTab('stats')">Статистика</button>
+        <button class="tab" onclick="showProfileTab('settings')">Настройки</button>
+        <button class="tab" onclick="showProfileTab('achievements')">Достижения</button>
+      </div>
+      <div id="profileStats" class="tab-content">
+        <div class="stats-grid">
+          <div class="stat-card liquid-glass">
+            <div class="stat-value" id="statCourses">0</div>
+            <div class="stat-label">Курсов завершено</div>
+          </div>
+          <div class="stat-card liquid-glass">
+            <div class="stat-value" id="statVideos">0</div>
+            <div class="stat-label">Видео просмотрено</div>
+          </div>
+          <div class="stat-card liquid-glass">
+            <div class="stat-value" id="statHours">0</div>
+            <div class="stat-label">Часов обучения</div>
+          </div>
+          <div class="stat-card liquid-glass">
+            <div class="stat-value" id="statStreak">0</div>
+            <div class="stat-label">Дней подряд</div>
+          </div>
+        </div>
+      </div>
+      <div id="profileSettings" class="tab-content" style="display: none;">
+        <div class="form-group">
+          <label class="form-label">Имя</label>
+          <input type="text" class="form-input" value="" id="profileNameInput">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" value="" id="profileEmailInput" readonly disabled style="opacity: 0.7;">
+        </div>
+        <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="saveProfileSettings()">
+          <i class="fas fa-save"></i> Сохранить изменения
+        </button>
+      </div>
+      <div id="profileAchievements" class="tab-content" style="display: none;">
+        <div id="achievementsList" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem;">
+          <!-- Достижения будут добавлены динамически -->
+        </div>
+      </div>
+      <button class="btn btn-danger" style="width: 100%; margin-top: 2rem;" onclick="logout()">
+        <i class="fas fa-sign-out-alt"></i> Выйти
+      </button>
+    </div>
+  </div>
+
+  <!-- Подтверждение подписки -->
+  <div class="modal-overlay" id="subscribeModal">
+    <div class="modal-content liquid-glass">
+      <div class="modal-header">
+        <h2 class="modal-title">Оформление подписки</h2>
+        <button class="close-button" onclick="closeModal('subscribeModal')">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div style="text-align: center; margin-bottom: 2rem;">
+        <div class="pricing-price" style="color: white;">999₽<span class="period">/месяц</span></div>
+        <p style="color: var(--gray);">Автоматическое продление • Отмена в любой момент</p>
+      </div>
+      <form id="subscribeForm">
+        <div class="form-group">
+          <label class="form-label">Номер карты</label>
+          <input type="text" class="form-input" placeholder="1234 5678 9012 3456" required>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label class="form-label">Срок действия</label>
+            <input type="text" class="form-input" placeholder="ММ/ГГ" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">CVV</label>
+            <input type="text" class="form-input" placeholder="123" required>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-premium" style="width: 100%;">
+          <i class="fas fa-crown"></i> Оплатить 999₽
+        </button>
+      </form>
+      <div style="text-align: center; margin-top: 1.5rem; color: var(--gray); font-size: 0.9rem;">
+        Нажимая кнопку, вы соглашаетесь с <a href="#" onclick="openExternalLink('https://stripe.com/ru/legal/consumer')" style="color: var(--primary-light);">условиями подписки</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно видео -->
+  <div class="modal-overlay" id="videoModal">
+    <div class="modal-content liquid-glass video-modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="videoModalTitle">Просмотр видео</h2>
+        <button class="close-button" onclick="closeVideoModal()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="video-player-container">
+        <video id="videoPlayer" controls>
+          Ваш браузер не поддерживает видео тег.
+        </video>
+        <div class="video-loading" id="videoLoading">
+          <i class="fas fa-spinner fa-spin"></i> Загрузка видео...
+        </div>
+        <div class="video-controls">
+          <button class="video-control-btn" onclick="togglePlayPause()">
+            <i class="fas fa-play" id="playPauseIcon"></i>
+          </button>
+          <div class="video-progress" onclick="seekVideo(event)">
+            <div class="video-progress-bar" id="videoProgressBar"></div>
+          </div>
+          <div class="video-time">
+            <span id="currentTime">0:00</span> / <span id="duration">0:00</span>
+          </div>
+          <button class="video-control-btn" onclick="toggleMute()">
+            <i class="fas fa-volume-up" id="volumeIcon"></i>
+          </button>
+          <button class="video-control-btn" onclick="toggleFullscreen()">
+            <i class="fas fa-expand"></i>
+          </button>
+        </div>
+      </div>
+      <div class="video-info">
+        <h3 id="videoTitle" style="margin-bottom: 0.5rem; color: white;"></h3>
+        <p id="videoDescription" style="color: var(--gray); margin-bottom: 1rem;"></p>
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <div style="color: var(--gray); font-size: 0.9rem;">
+            <i class="fas fa-clock"></i> <span id="videoDurationText"></span>
+            <span style="margin-left: 1rem;"><i class="fas fa-eye"></i> <span id="videoViews">0</span> просмотров</span>
+          </div>
+          <button class="btn btn-secondary" onclick="markVideoAsWatched()">
+            <i class="fas fa-check"></i> Отметить как просмотренное
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Уведомление -->
+  <div class="notification" id="notification">
+    <i class="fas fa-check-circle" id="notificationIcon"></i>
+    <span id="notificationText">Действие выполнено успешно!</span>
+  </div>
+
+  <!-- Футер -->
+  <footer>
+    <a href="#" class="logo" style="justify-content: center; margin-bottom: 1rem;">
+      <div class="logo-icon">
+        <i class="fas fa-code"></i>
+      </div>
+      DevFlow
+    </a>
+    <p style="color: var(--gray); margin-bottom: 2rem;">Образовательная платформа для веб-разработчиков</p>
+    <div class="footer-links">
+      <a href="#" class="footer-link" onclick="showSection('about'); return false;">О нас</a>
+      <a href="mailto:support@devflow.ru" class="footer-link">Контакты</a>
+      <a href="#" class="footer-link" onclick="showSection('subscription'); return false;">Подписка</a>
+      <a href="#" class="footer-link" onclick="openExternalLink('https://policies.google.com/privacy?hl=ru')">Политика конфиденциальности</a>
+      <a href="#" class="footer-link" onclick="openExternalLink('https://policies.google.com/terms?hl=ru')">Условия использования</a>
+    </div>
+    <div style="margin-top: 2rem; display: flex; justify-content: center; gap: 1rem;">
+      <a href="https://vimeo.com" target="_blank" style="color: var(--gray); font-size: 1.5rem; transition: var(--transition-quick);">
+        <i class="fab fa-vimeo"></i>
+      </a>
+      <a href="https://twitch.tv" target="_blank" style="color: var(--gray); font-size: 1.5rem; transition: var(--transition-quick);">
+        <i class="fab fa-twitch"></i>
+      </a>
+      <a href="https://telegram.org" target="_blank" style="color: var(--gray); font-size: 1.5rem; transition: var(--transition-quick);">
+        <i class="fab fa-telegram"></i>
+      </a>
+      <a href="https://wistia.com" target="_blank" style="color: var(--gray); font-size: 1.5rem; transition: var(--transition-quick);">
+        <i class="fas fa-video"></i>
+      </a>
+    </div>
+    <p style="color: var(--gray-dark); margin-top: 2rem; font-size: 0.9rem;">
+      © 2024 DevFlow. Все права защищены.
+    </p>
+  </footer>
+
+  <script>
+    // ==================== ДАННЫЕ ПРИЛОЖЕНИЯ ====================
+    const appData = {
+      currentUser: null,
+      users: JSON.parse(localStorage.getItem('devflow_users')) || {},
+      currentVideoId: null,
+      currentVideoPlayer: null,
+      isVideoPlaying: false,
+      
+      // Эталонные курсы (без прогресса конкретного пользователя)
+      coursesTemplate: [
+        {
+          id: 1,
+          title: "HTML5 & Семантика",
+          description: "Современный HTML5, семантическая разметка, доступность (a11y), формы и валидация",
+          icon: "html",
+          premium: false,
+          externalLink: "https://developer.mozilla.org/ru/docs/Web/HTML",
+          hours: 8
+        },
+        {
+          id: 2,
+          title: "CSS3 и новые фичи",
+          description: "Grid, Flexbox, анимации, переменные, контейнерные запросы, функции color-mix()",
+          icon: "css",
+          premium: false,
+          externalLink: "https://developer.mozilla.org/ru/docs/Web/CSS",
+          hours: 12
+        },
+        {
+          id: 3,
+          title: "JavaScript ES2024",
+          description: "Современный JavaScript, асинхронное программирование, паттерны, оптимизация",
+          icon: "js",
+          premium: false,
+          externalLink: "https://developer.mozilla.org/ru/docs/Web/JavaScript",
+          hours: 20
+        },
+        {
+          id: 4,
+          title: "React 19 + Next.js 15",
+          description: "React с Server Components, Next.js App Router, Server Actions, оптимизация",
+          icon: "react",
+          premium: true,
+          externalLink: "https://react.dev",
+          hours: 25
+        },
+        {
+          id: 5,
+          title: "TypeScript Pro",
+          description: "Продвинутый TypeScript, дженерики, утилитарные типы, типобезопасность",
+          icon: "ts",
+          premium: true,
+          externalLink: "https://www.typescriptlang.org",
+          hours: 15
+        },
+        {
+          id: 6,
+          title: "Node.js & Backend",
+          description: "Разработка бэкенда на Node.js, Express, базы данных, микросервисы",
+          icon: "node",
+          premium: true,
+          externalLink: "https://nodejs.org",
+          hours: 30
+        }
+      ],
+      
+      videos: [
+        {
+          id: 1,
+          title: "Основы HTML за 30 минут",
+          description: "Быстрый старт с HTML5 и семантической разметкой",
+          thumbnail: "https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=800&q=80",
+          duration: "32 мин",
+          premium: false,
+          videoUrl: "https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_1mb.mp4",
+          category: "HTML",
+          views: 1250
+        },
+        {
+          id: 2,
+          title: "CSS Grid - полное руководство",
+          description: "Освойте Grid Layout за один урок",
+          thumbnail: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80",
+          duration: "45 мин",
+          premium: false,
+          videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+          category: "CSS",
+          views: 890
+        },
+        {
+          id: 3,
+          title: "JavaScript: Асинхронность",
+          description: "Promise, async/await, Event Loop на практике",
+          thumbnail: "https://images.unsplash.com/photo-1516116216624-53e697fedbea?w=800&q=80",
+          duration: "58 мин",
+          premium: false,
+          videoUrl: "https://storage.googleapis.com/web-dev-assets/video-and-source-tags/chrome.mp4",
+          category: "JavaScript",
+          views: 2100
+        },
+        {
+          id: 4,
+          title: "React Hooks - мастер класс",
+          description: "Все хуки React от useState до useTransition",
+          thumbnail: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=800&q=80",
+          duration: "1 ч 15 мин",
+          premium: true,
+          videoUrl: "https://archive.org/download/ElephantsDream/ed_1024_512kb.mp4",
+          category: "React",
+          views: 950
+        },
+        {
+          id: 5,
+          title: "TypeScript для React",
+          description: "Типизация компонентов и хуков в React",
+          thumbnail: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&q=80",
+          duration: "52 мин",
+          premium: true,
+          videoUrl: "https://sample-videos.com/video123/mp4/480/big_buck_bunny_480p_1mb.mp4",
+          category: "TypeScript",
+          views: 680
+        },
+        {
+          id: 6,
+          title: "Оптимизация производительности",
+          description: "Ускоряем React-приложение в 2 раза",
+          thumbnail: "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=800&q=80",
+          duration: "1 ч 22 мин",
+          premium: true,
+          videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
+          category: "React",
+          views: 430
+        }
+      ],
+      
+      team: [
+        {
+          name: "Илья Киселев",
+          role: "Senior Full-Stack Developer",
+          bio: "10+ лет опыта, эксперт в React и Node.js",
+          avatar: "АП",
+          github: "https://github.com",
+          twitter: "https://twitter.com"
+        },
+        {
+          name: "Даниил Брюханов",
+          role: "UX/UI Design Lead",
+          bio: "Создает интуитивные интерфейсы, специалист по дизайн-системам",
+          avatar: "МС",
+          github: "https://github.com",
+          twitter: "https://twitter.com"
+        },
+        {
+          name: "Артем Шпадырев",
+          role: "DevOps Engineer",
+          bio: "Эксперт по облачным технологиям и автоматизации",
+          avatar: "ИК",
+          github: "https://github.com",
+          twitter: "https://twitter.com"
+        }
+      ],
+      
+      achievements: [
+        {
+          id: 1,
+          title: "Открыватель",
+          description: "Завершите первый курс",
+          icon: "fa-star",
+          color: "#fbbf24",
+          earned: false
+        },
+        {
+          id: 2,
+          title: "Ненасытный",
+          description: "Посмотрите 5 видео",
+          icon: "fa-play-circle",
+          color: "#ec4899",
+          earned: false
+        },
+        {
+          id: 3,
+          title: "Неделя силы",
+          description: "Занимайтесь 7 дней подряд",
+          icon: "fa-fire",
+          color: "#ef4444",
+          earned: false
+        },
+        {
+          id: 4,
+          title: "Мастер",
+          description: "Завершите все курсы",
+          icon: "fa-trophy",
+          color: "#10b981",
+          earned: false
+        },
+        {
+          id: 5,
+          title: "Премиум",
+          description: "Активируйте премиум подписку",
+          icon: "fa-crown",
+          color: "#f59e0b",
+          earned: false
+        }
+      ]
+    };
+
+    // ==================== ИНИЦИАЛИЗАЦИЯ ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      loadUser();
+      renderCourses();
+      renderVideos();
+      renderPricing();
+      renderTeam();
+      renderProgress();
+      updateUI();
+      setupEventListeners();
+      createSparkles();
+      setupVideoPlayer();
+    });
+
+    // ==================== РАБОТА С КЕШЕМ (localStorage) ====================
+    // Инициализация прогресса для нового пользователя
+    function initUserProgress() {
+      const progress = {};
+      appData.coursesTemplate.forEach(course => {
+        progress[course.id] = {
+          progress: 0,
+          completed: false
+        };
+      });
+      return progress;
+    }
+
+    // Загрузка пользователя из localStorage
+    function loadUser() {
+      const savedUser = localStorage.getItem('devflow_current_user');
+      if (savedUser) {
+        appData.currentUser = JSON.parse(savedUser);
+        checkAchievements();
+      }
+    }
+
+    // Сохранение текущего пользователя и всей БД пользователей
+    function saveUser() {
+      if (appData.currentUser) {
+        localStorage.setItem('devflow_current_user', JSON.stringify(appData.currentUser));
+        appData.users[appData.currentUser.email] = appData.currentUser;
+        localStorage.setItem('devflow_users', JSON.stringify(appData.users));
+      }
+    }
+
+    // ==================== ОБНОВЛЕНИЕ UI ====================
+    function updateUI() {
+      const isLoggedIn = appData.currentUser !== null;
+      document.getElementById('authButtons').style.display = isLoggedIn ? 'none' : 'flex';
+      document.getElementById('userInfo').style.display = isLoggedIn ? 'flex' : 'none';
+      
+      if (isLoggedIn) {
+        const initials = appData.currentUser.name ? appData.currentUser.name.split(' ').map(n => n[0]).join('').substring(0, 2) : 'А';
+        document.getElementById('userAvatar').textContent = initials;
+        document.getElementById('profileAvatar').textContent = initials;
+        document.getElementById('profileName').textContent = appData.currentUser.name || 'Гость';
+        document.getElementById('profileNameInput').value = appData.currentUser.name || '';
+        document.getElementById('profileEmailInput').value = appData.currentUser.email || '';
+        
+        // Бейдж премиума в профиле
+        const badge = document.getElementById('profileBadge');
+        if (appData.currentUser.hasPremium) {
+          badge.style.display = 'inline-block';
+        } else {
+          badge.style.display = 'none';
+        }
+        
+        updatePlanIndicator();
+        updateStats();
+        renderAchievements();
+      }
+    }
+
+    // Индикатор плана в шапке
+    function updatePlanIndicator() {
+      const planIndicator = document.getElementById('planIndicator');
+      if (!planIndicator) return;
+      
+      if (appData.currentUser && appData.currentUser.hasPremium) {
+        planIndicator.className = 'plan-indicator plan-indicator-premium';
+        planIndicator.innerHTML = '<i class="fas fa-crown"></i> У вас подписка';
+      } else {
+        planIndicator.className = 'plan-indicator plan-indicator-free';
+        planIndicator.innerHTML = '<i class="fas fa-user"></i> Бесплатный план';
+      }
+    }
+
+    // Обновление статистики
+    function updateStats() {
+      if (!appData.currentUser) return;
+      
+      const coursesProgress = appData.currentUser.coursesProgress || initUserProgress();
+      const completedCourses = Object.values(coursesProgress).filter(c => c.completed).length;
+      const watchedVideos = appData.currentUser.watchedVideos?.length || 0;
+      const totalHours = appData.coursesTemplate.reduce((sum, course) => {
+        return sum + (coursesProgress[course.id]?.completed ? course.hours : 0);
+      }, 0);
+      const streak = appData.currentUser.streak || 1;
+      
+      document.getElementById('statCourses').textContent = completedCourses;
+      document.getElementById('statVideos').textContent = watchedVideos;
+      document.getElementById('statHours').textContent = totalHours;
+      document.getElementById('statStreak').textContent = streak;
+      
+      if (document.getElementById('progress').style.display !== 'none') {
+        renderProgress();
+      }
+    }
+
+    // Проверка и обновление достижений
+    function checkAchievements() {
+      if (!appData.currentUser) return;
+      
+      const coursesProgress = appData.currentUser.coursesProgress || initUserProgress();
+      const completedCourses = Object.values(coursesProgress).filter(c => c.completed).length;
+      const watchedVideos = appData.currentUser.watchedVideos?.length || 0;
+      const streak = appData.currentUser.streak || 0;
+      
+      appData.achievements.forEach(achievement => {
+        let earned = false;
+        switch(achievement.id) {
+          case 1: earned = completedCourses >= 1; break;
+          case 2: earned = watchedVideos >= 5; break;
+          case 3: earned = streak >= 7; break;
+          case 4: earned = completedCourses === appData.coursesTemplate.length; break;
+          case 5: earned = appData.currentUser.hasPremium || false; break;
+        }
+        achievement.earned = earned;
+      });
+      
+      renderAchievements();
+    }
+
+    // Отрисовка достижений
+    function renderAchievements() {
+      const container = document.getElementById('achievementsList');
+      if (!container) return;
+      
+      container.innerHTML = '';
+      appData.achievements.forEach(achievement => {
+        const achievementEl = document.createElement('div');
+        achievementEl.className = 'liquid-glass';
+        achievementEl.style.padding = '1rem';
+        achievementEl.style.textAlign = 'center';
+        achievementEl.style.opacity = achievement.earned ? '1' : '0.5';
+        achievementEl.innerHTML = `
+          <div style="width: 60px; height: 60px; border-radius: 50%; background: ${achievement.color}; 
+                      margin: 0 auto 0.75rem; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
+            <i class="fas ${achievement.icon}" style="color: white;"></i>
+          </div>
+          <h4 style="margin-bottom: 0.25rem; font-size: 0.9rem;">${achievement.title}</h4>
+          <p style="font-size: 0.8rem; color: var(--gray); margin: 0;">${achievement.description}</p>
+          ${achievement.earned ? '<div style="margin-top: 0.5rem; font-size: 0.7rem; color: var(--success);"><i class="fas fa-check"></i> Получено</div>' : ''}
+        `;
+        container.appendChild(achievementEl);
+      });
+    }
+
+    // Получить прогресс пользователя по конкретному курсу
+    function getUserCourseProgress(courseId) {
+      if (!appData.currentUser) return { progress: 0, completed: false };
+      if (!appData.currentUser.coursesProgress) {
+        appData.currentUser.coursesProgress = initUserProgress();
+      }
+      if (!appData.currentUser.coursesProgress[courseId]) {
+        appData.currentUser.coursesProgress[courseId] = { progress: 0, completed: false };
+      }
+      return appData.currentUser.coursesProgress[courseId];
+    }
+
+    // ==================== ОТРИСОВКА КОНТЕНТА ====================
+    function renderCourses() {
+      const grid = document.getElementById('coursesGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      
+      appData.coursesTemplate.forEach(course => {
+        const userProgress = getUserCourseProgress(course.id);
+        const progress = userProgress.progress;
+        const completed = userProgress.completed;
+        
+        const card = document.createElement('div');
+        card.className = 'course-card liquid-glass liquid-glass-hover';
+        card.innerHTML = `
+          <div class="course-badge ${course.premium ? 'badge-premium' : 'badge-free'}">
+            ${course.premium ? '<i class="fas fa-crown"></i> PREMIUM' : 'БЕСПЛАТНО'}
+          </div>
+          ${completed ? '<div class="course-badge badge-completed"><i class="fas fa-check"></i> Завершено</div>' : ''}
+          <div class="course-icon ${course.icon}">
+            <i class="fab fa-${course.icon}"></i>
+          </div>
+          <h3 class="course-title">
+            ${course.title}
+            ${completed ? '<i class="fas fa-check-circle" style="color: var(--success);"></i>' : ''}
+          </h3>
+          <p class="course-description">${course.description}</p>
+          <div class="progress-container">
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: ${progress}%"></div>
+            </div>
+            <div class="progress-text">
+              <span>Прогресс</span>
+              <span>${progress}%</span>
+            </div>
+          </div>
+          <div style="display: flex; gap: 0.5rem; margin-top: auto;">
+            <button class="btn btn-secondary" onclick="openExternalLink('${course.externalLink}')" style="flex: 1;">
+              <i class="fas fa-external-link-alt"></i> Материалы
+            </button>
+            <button class="btn ${completed ? 'btn-success' : 'btn-primary'}" 
+                    onclick="toggleCourse(${course.id})" style="flex: 1;">
+              ${completed ? '<i class="fas fa-redo"></i>' : '<i class="fas fa-check"></i>'}
+              ${completed ? 'Сбросить' : 'Завершить'}
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function renderVideos() {
+      const grid = document.getElementById('videosGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      
+      appData.videos.forEach(video => {
+        const card = document.createElement('div');
+        card.className = 'video-card liquid-glass liquid-glass-hover';
+        const isPremiumLocked = video.premium && (!appData.currentUser || !appData.currentUser.hasPremium);
+        const hasWatched = appData.currentUser?.watchedVideos?.includes(video.id);
+        
+        card.innerHTML = `
+          <div style="position: absolute; top: 1.5rem; right: 1.5rem; display: flex; gap: 0.5rem; z-index: 10;">
+            ${video.premium ? '<div class="course-badge badge-premium" style="position: relative; top: 0; right: 0;"><i class="fas fa-crown"></i> PREMIUM</div>' : '<div class="course-badge badge-free" style="position: relative; top: 0; right: 0;">БЕСПЛАТНО</div>'}
+            ${hasWatched ? '<div class="course-badge badge-completed" style="position: relative; top: 0; left: 0;"><i class="fas fa-check"></i> Просмотрено</div>' : ''}
+          </div>
+          <div class="video-player">
+            <img src="${video.thumbnail}" alt="${video.title}" class="video-thumbnail" onerror="this.src='https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&q=80'">
+            <div class="play-button" onclick="playVideo(${video.id})">
+              <i class="fas fa-play"></i>
+            </div>
+            <div style="position: absolute; bottom: 1rem; right: 1rem; background: rgba(0,0,0,0.7); color: white; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.8rem;">
+              ${video.duration}
+            </div>
+            ${isPremiumLocked ? '<div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; z-index: 2;"><i class="fas fa-lock"></i> Премиум</div>' : ''}
+          </div>
+          <h3 style="margin-bottom: 0.5rem; color: white;">${video.title}</h3>
+          <p style="color: var(--gray); margin-bottom: 0.25rem; font-size: 0.9rem;">${video.description}</p>
+          <div style="color: var(--gray-dark); font-size: 0.8rem; margin-bottom: 1rem;">
+            <i class="fas fa-tag"></i> ${video.category}
+            <span style="margin-left: 1rem;"><i class="fas fa-eye"></i> ${video.views}</span>
+          </div>
+          <div style="display: flex; gap: 0.5rem; margin-top: auto;">
+            <button class="btn btn-secondary" style="flex: 1;" onclick="playVideo(${video.id})">
+              <i class="fas fa-play-circle"></i> Смотреть
+            </button>
+            ${isPremiumLocked ? `
+              <button class="btn btn-premium" onclick="showModal('subscribeModal')">
+                <i class="fas fa-crown"></i> Премиум
+              </button>
+            ` : ''}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // ==================== ИСПРАВЛЕННАЯ ОТРИСОВКА ТАРИФОВ ====================
+    function renderPricing() {
+      const grid = document.getElementById('pricingGrid');
+      if (!grid) return;
+      
+      const hasPremium = appData.currentUser?.hasPremium || false;
+      const isLoggedIn = appData.currentUser !== null;
+      
+      grid.innerHTML = `
+        <!-- Бесплатный тариф -->
+        <div class="pricing-card liquid-glass">
+          <div class="pricing-badge">Базовый</div>
+          <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: white;">Бесплатно</h3>
+          <div class="pricing-price" style="color: white;">0₽<span class="period">/навсегда</span></div>
+          <ul style="list-style: none; padding: 0; margin-bottom: 2rem;">
+            <li style="margin-bottom: 0.75rem; color: var(--gray);"><i class="fas fa-check" style="color: var(--success); margin-right: 0.5rem;"></i> 3 бесплатных курса</li>
+            <li style="margin-bottom: 0.75rem; color: var(--gray);"><i class="fas fa-check" style="color: var(--success); margin-right: 0.5rem;"></i> Базовая статистика</li>
+            <li style="margin-bottom: 0.75rem; color: var(--gray);"><i class="fas fa-times" style="color: var(--gray-dark); margin-right: 0.5rem;"></i> Премиум курсы</li>
+            <li style="margin-bottom: 0.75rem; color: var(--gray);"><i class="fas fa-times" style="color: var(--gray-dark); margin-right: 0.5rem;"></i> Эксклюзивные видео</li>
+          </ul>
+          ${hasPremium ? `
+            <button class="btn" disabled style="width: 100%; background: var(--gray-dark); color: white; cursor: not-allowed;">
+              <i class="fas fa-check"></i> У вас Премиум
+            </button>
+          ` : isLoggedIn ? `
+            <button class="btn btn-secondary" style="width: 100%;" onclick="showNotification('Это ваш текущий план', 'info')">
+              <i class="fas fa-check"></i> Текущий план
+            </button>
+          ` : `
+            <button class="btn btn-primary" style="width: 100%;" onclick="showModal('registerModal')">
+              <i class="fas fa-play"></i> Начать бесплатно
+            </button>
+          `}
+        </div>
+
+        <!-- Премиум тариф -->
+        <div class="pricing-card liquid-glass featured">
+          <div class="pricing-badge" style="background: linear-gradient(135deg, #fbbf24, #f59e0b);">Популярный</div>
+          <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: white;">Премиум</h3>
+          <div class="pricing-price" style="color: white;">999₽<span class="period">/месяц</span></div>
+          <ul style="list-style: none; padding: 0; margin-bottom: 2rem;">
+            <li style="margin-bottom: 0.75rem; color: var(--gray);"><i class="fas fa-check" style="color: var(--success); margin-right: 0.5rem;"></i> Все курсы (6+)</li>
+            <li style="margin-bottom: 0.75rem; color: var(--gray);"><i class="fas fa-check" style="color: var(--success); margin-right: 0.5rem;"></i> Эксклюзивные видео</li>
+            <li style="margin-bottom: 0.75rem; color: var(--gray);"><i class="fas fa-check" style="color: var(--success); margin-right: 0.5rem;"></i> Подробная аналитика</li>
+            <li style="margin-bottom: 0.75rem; color: var(--gray);"><i class="fas fa-check" style="color: var(--success); margin-right: 0.5rem;"></i> Сертификаты</li>
+          </ul>
+          <button class="btn ${hasPremium ? 'btn-success' : 'btn-premium'}" style="width: 100%;" 
+            onclick="${hasPremium ? 'showNotification(\'У вас уже активирована премиум подписка\', \'info\')' : 'showModal(\'subscribeModal\')'}">
+            <i class="fas fa-crown"></i> ${hasPremium ? 'Подписка активна' : 'Оформить подписку'}
+          </button>
+        </div>
+
+        <!-- Бизнес тариф -->
+        <div class="pricing-card liquid-glass">
+          <div class="pricing-badge">Команда</div>
+          <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: white;">Бизнес</h3>
+          <div class="pricing-price" style="color: white;">2 499₽<span class="period">/месяц</span></div>
+          <ul style="list-style: none; padding: 0; margin-bottom: 2rem;">
+            <li style="margin-bottom: 0.75rem; color: var(--gray);"><i class="fas fa-check" style="color: var(--success); margin-right: 0.5rem;"></i> До 10 пользователей</li>
+            <li style="margin-bottom: 0.75rem; color: var(--gray);"><i class="fas fa-check" style="color: var(--success); margin-right: 0.5rem;"></i> Все премиум функции</li>
+            <li style="margin-bottom: 0.75rem; color: var(--gray);"><i class="fas fa-check" style="color: var(--success); margin-right: 0.5rem;"></i> Приоритетная поддержка</li>
+            <li style="margin-bottom: 0.75rem; color: var(--gray);"><i class="fas fa-check" style="color: var(--success); margin-right: 0.5rem;"></i> Кастомные курсы</li>
+          </ul>
+          <button class="btn btn-secondary" style="width: 100%;" onclick="openExternalLink('mailto:sales@devflow.ru?subject=Бизнес подписка')">
+            <i class="fas fa-envelope"></i> Связаться
+          </button>
+        </div>
+      `;
+    }
+
+    function renderTeam() {
+      const grid = document.getElementById('teamGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      
+      appData.team.forEach(member => {
+        const card = document.createElement('div');
+        card.className = 'team-card liquid-glass liquid-glass-hover';
+        card.innerHTML = `
+          <div class="team-avatar">${member.avatar}</div>
+          <h3 style="margin-bottom: 0.5rem; color: white;">${member.name}</h3>
+          <div style="color: var(--primary-light); margin-bottom: 1rem; font-weight: 500;">${member.role}</div>
+          <p style="color: var(--gray); line-height: 1.6; margin-bottom: 1rem;">${member.bio}</p>
+          <div style="display: flex; gap: 1rem; justify-content: center;">
+            <a href="${member.github}" target="_blank" style="color: var(--gray); font-size: 1.2rem; transition: var(--transition-quick);">
+              <i class="fab fa-github"></i>
+            </a>
+            <a href="${member.twitter}" target="_blank" style="color: var(--gray); font-size: 1.2rem; transition: var(--transition-quick);">
+              <i class="fab fa-twitter"></i>
+            </a>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function renderProgress() {
+      const container = document.getElementById('coursesProgress');
+      if (!container) return;
+      container.innerHTML = '';
+      
+      appData.coursesTemplate.forEach(course => {
+        const userProgress = getUserCourseProgress(course.id);
+        const progress = userProgress.progress;
+        const completed = userProgress.completed;
+        
+        const progressItem = document.createElement('div');
+        progressItem.className = 'course-progress-item liquid-glass';
+        progressItem.innerHTML = `
+          <div class="course-progress-icon ${course.icon}" style="background: linear-gradient(135deg, var(--primary), var(--secondary));">
+            <i class="fab fa-${course.icon}"></i>
+          </div>
+          <div class="course-progress-info">
+            <div class="course-progress-title">${course.title}</div>
+            <div class="progress-bar" style="margin: 0.5rem 0;">
+              <div class="progress-fill" style="width: ${progress}%"></div>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--gray);">
+              <span>Прогресс</span>
+              <span>${progress}%</span>
+            </div>
+          </div>
+          <div style="display: flex; gap: 0.5rem; align-items: center;">
+            <span class="badge-${course.premium ? 'premium' : 'free'}" style="padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.7rem; background: ${course.premium ? 'linear-gradient(135deg, #fbbf24, #f59e0b)' : 'var(--gradient-success)'}; color: ${course.premium ? '#1f2937' : 'white'};">
+              ${course.premium ? '<i class="fas fa-crown"></i> PREMIUM' : 'БЕСПЛАТНО'}
+            </span>
+            <button class="btn btn-secondary" style="padding: 0.5rem;" onclick="openExternalLink('${course.externalLink}')">
+              <i class="fas fa-external-link-alt"></i>
+            </button>
+            ${completed ? '<i class="fas fa-check-circle" style="color: var(--success); font-size: 1.2rem;"></i>' : ''}
+          </div>
+        `;
+        container.appendChild(progressItem);
+      });
+    }
+
+    // ==================== ВИДЕО ПЛЕЕР ====================
+    function setupVideoPlayer() {
+      const videoPlayer = document.getElementById('videoPlayer');
+      if (!videoPlayer) return;
+      
+      videoPlayer.addEventListener('loadedmetadata', function() {
+        updateVideoTime();
+        hideVideoLoading();
+      });
+      videoPlayer.addEventListener('timeupdate', function() {
+        updateVideoProgress();
+        updateVideoTime();
+      });
+      videoPlayer.addEventListener('play', function() {
+        appData.isVideoPlaying = true;
+        updatePlayPauseIcon();
+      });
+      videoPlayer.addEventListener('pause', function() {
+        appData.isVideoPlaying = false;
+        updatePlayPauseIcon();
+      });
+      videoPlayer.addEventListener('volumechange', updateVolumeIcon);
+      videoPlayer.addEventListener('waiting', showVideoLoading);
+      videoPlayer.addEventListener('playing', hideVideoLoading);
+      videoPlayer.addEventListener('error', function() {
+        hideVideoLoading();
+        showNotification('Ошибка загрузки видео. Попробуйте позже.', 'error');
+      });
+    }
+
+    function showVideoLoading() {
+      const loading = document.getElementById('videoLoading');
+      if (loading) loading.style.display = 'block';
+    }
+
+    function hideVideoLoading() {
+      const loading = document.getElementById('videoLoading');
+      if (loading) loading.style.display = 'none';
+    }
+
+    function updateVideoProgress() {
+      const videoPlayer = document.getElementById('videoPlayer');
+      const progressBar = document.getElementById('videoProgressBar');
+      if (videoPlayer && progressBar && videoPlayer.duration) {
+        const percent = (videoPlayer.currentTime / videoPlayer.duration) * 100;
+        progressBar.style.width = percent + '%';
+      }
+    }
+
+    function updateVideoTime() {
+      const videoPlayer = document.getElementById('videoPlayer');
+      const currentTime = document.getElementById('currentTime');
+      const duration = document.getElementById('duration');
+      if (videoPlayer && currentTime && duration) {
+        currentTime.textContent = formatTime(videoPlayer.currentTime);
+        duration.textContent = formatTime(videoPlayer.duration || 0);
+      }
+    }
+
+    function formatTime(seconds) {
+      if (isNaN(seconds)) return "0:00";
+      const mins = Math.floor(seconds / 60);
+      const secs = Math.floor(seconds % 60);
+      return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+    }
+
+    function updatePlayPauseIcon() {
+      const icon = document.getElementById('playPauseIcon');
+      if (icon) icon.className = appData.isVideoPlaying ? 'fas fa-pause' : 'fas fa-play';
+    }
+
+    function updateVolumeIcon() {
+      const videoPlayer = document.getElementById('videoPlayer');
+      const icon = document.getElementById('volumeIcon');
+      if (videoPlayer && icon) {
+        if (videoPlayer.muted || videoPlayer.volume === 0) icon.className = 'fas fa-volume-mute';
+        else if (videoPlayer.volume < 0.5) icon.className = 'fas fa-volume-down';
+        else icon.className = 'fas fa-volume-up';
+      }
+    }
+
+    function togglePlayPause() {
+      const videoPlayer = document.getElementById('videoPlayer');
+      if (!videoPlayer) return;
+      if (videoPlayer.paused) {
+        videoPlayer.play().catch(e => showNotification('Не удалось воспроизвести видео', 'error'));
+      } else {
+        videoPlayer.pause();
+      }
+    }
+
+    function toggleMute() {
+      const videoPlayer = document.getElementById('videoPlayer');
+      if (!videoPlayer) return;
+      videoPlayer.muted = !videoPlayer.muted;
+      updateVolumeIcon();
+    }
+
+    function toggleFullscreen() {
+      const container = document.querySelector('.video-player-container');
+      if (!container) return;
+      if (!document.fullscreenElement) {
+        container.requestFullscreen().catch(err => console.log(err));
+      } else {
+        document.exitFullscreen();
+      }
+    }
+
+    function seekVideo(event) {
+      const videoPlayer = document.getElementById('videoPlayer');
+      const progressBar = event.currentTarget;
+      const rect = progressBar.getBoundingClientRect();
+      const pos = (event.clientX - rect.left) / rect.width;
+      if (videoPlayer && videoPlayer.duration) {
+        videoPlayer.currentTime = pos * videoPlayer.duration;
+      }
+    }
+
+    function playVideo(videoId) {
+      const video = appData.videos.find(v => v.id === videoId);
+      if (!video) return;
+      
+      if (video.premium && (!appData.currentUser || !appData.currentUser.hasPremium)) {
+        showModal('subscribeModal');
+        return;
+      }
+      if (!appData.currentUser) {
+        showModal('loginModal');
+        return;
+      }
+      
+      appData.currentVideoId = videoId;
+      
+      const videoPlayer = document.getElementById('videoPlayer');
+      const title = document.getElementById('videoModalTitle');
+      const videoTitle = document.getElementById('videoTitle');
+      const description = document.getElementById('videoDescription');
+      const duration = document.getElementById('videoDurationText');
+      const views = document.getElementById('videoViews');
+      
+      showVideoLoading();
+      
+      title.textContent = video.category;
+      videoTitle.textContent = video.title;
+      description.textContent = video.description;
+      duration.textContent = video.duration;
+      views.textContent = video.views;
+      
+      if (videoPlayer) {
+        videoPlayer.src = video.videoUrl;
+        videoPlayer.load();
+        videoPlayer.currentTime = 0;
+        appData.isVideoPlaying = false;
+        updatePlayPauseIcon();
+        updateVideoProgress();
+        updateVideoTime();
+        setTimeout(() => {
+          videoPlayer.play().catch(() => hideVideoLoading());
+        }, 500);
+      }
+      
+      showModal('videoModal');
+    }
+
+    function closeVideoModal() {
+      const videoPlayer = document.getElementById('videoPlayer');
+      if (videoPlayer) {
+        videoPlayer.pause();
+        videoPlayer.src = '';
+        videoPlayer.currentTime = 0;
+      }
+      hideVideoLoading();
+      closeModal('videoModal');
+    }
+
+    function markVideoAsWatched() {
+      if (!appData.currentUser || !appData.currentVideoId) {
+        showNotification('Войдите в систему', 'info');
+        return;
+      }
+      if (!appData.currentUser.watchedVideos) {
+        appData.currentUser.watchedVideos = [];
+      }
+      if (!appData.currentUser.watchedVideos.includes(appData.currentVideoId)) {
+        appData.currentUser.watchedVideos.push(appData.currentVideoId);
+        appData.currentUser.streak = (appData.currentUser.streak || 0) + 1;
+        
+        const video = appData.videos.find(v => v.id === appData.currentVideoId);
+        if (video) video.views += 1;
+        
+        saveUser();
+        updateStats();
+        checkAchievements();
+        showNotification('Видео отмечено как просмотренное!', 'success');
+        renderVideos();
+        
+        const viewsElement = document.getElementById('videoViews');
+        if (viewsElement && video) viewsElement.textContent = video.views;
+      } else {
+        showNotification('Вы уже смотрели это видео', 'info');
+      }
+    }
+
+    // ==================== МОДАЛЬНЫЕ ОКНА ====================
+    function showModal(modalId) {
+      if (!appData.currentUser && (modalId === 'profileModal' || modalId === 'subscribeModal')) {
+        showModal('loginModal');
+        return;
+      }
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.style.display = 'none';
+        document.body.style.overflow = 'auto';
+      }
+    }
+
+    // ==================== УВЕДОМЛЕНИЯ ====================
+    function showNotification(message, type = 'success') {
+      const notification = document.getElementById('notification');
+      const text = document.getElementById('notificationText');
+      const icon = document.getElementById('notificationIcon');
+      if (!notification || !text || !icon) return;
+      
+      const settings = {
+        success: { color: 'var(--success)', icon: 'fa-check-circle' },
+        error: { color: 'var(--danger)', icon: 'fa-exclamation-circle' },
+        warning: { color: 'var(--warning)', icon: 'fa-exclamation-triangle' },
+        info: { color: 'var(--accent)', icon: 'fa-info-circle' }
+      };
+      const setting = settings[type] || settings.success;
+      
+      notification.style.background = setting.color;
+      icon.className = `fas ${setting.icon}`;
+      text.textContent = message;
+      notification.style.display = 'flex';
+      
+      setTimeout(() => { notification.style.display = 'none'; }, 3000);
+    }
+
+    // ==================== ОБРАБОТЧИКИ ====================
+    function setupEventListeners() {
+      // Форма входа
+      const loginForm = document.getElementById('loginForm');
+      if (loginForm) {
+        loginForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const emailInput = loginForm.querySelector('input[type="text"]');
+          const passwordInput = loginForm.querySelector('input[type="password"]');
+          if (!emailInput.value || !passwordInput.value) {
+            showNotification('Заполните все поля', 'error');
+            return;
+          }
+          if (appData.users[emailInput.value]) {
+            appData.currentUser = appData.users[emailInput.value];
+            if (!appData.currentUser.coursesProgress) appData.currentUser.coursesProgress = initUserProgress();
+            if (!appData.currentUser.watchedVideos) appData.currentUser.watchedVideos = [];
+            saveUser();
+            updateUI();
+            showNotification('Вход выполнен успешно!', 'success');
+            closeModal('loginModal');
+            renderCourses();
+            renderVideos();
+            renderPricing();
+            checkAchievements();
+          } else {
+            showNotification('Пользователь с таким email не найден', 'error');
+          }
+        });
+      }
+      
+      // Форма регистрации
+      const registerForm = document.getElementById('registerForm');
+      if (registerForm) {
+        registerForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nameInput = registerForm.querySelector('input[type="text"]');
+          const emailInput = registerForm.querySelector('input[type="email"]');
+          const passwordInput = registerForm.querySelector('input[type="password"]');
+          const termsCheckbox = document.getElementById('terms');
+          
+          if (!nameInput.value || !emailInput.value || !passwordInput.value) {
+            showNotification('Заполните все обязательные поля', 'error');
+            return;
+          }
+          if (!termsCheckbox.checked) {
+            showNotification('Примите условия использования', 'error');
+            return;
+          }
+          if (appData.users[emailInput.value]) {
+            showNotification('Пользователь с таким email уже существует', 'error');
+            return;
+          }
+          
+          appData.currentUser = {
+            name: nameInput.value,
+            email: emailInput.value,
+            hasPremium: false,
+            streak: 1,
+            watchedVideos: [],
+            coursesProgress: initUserProgress(),
+            joinDate: new Date().toISOString()
+          };
+          appData.users[emailInput.value] = appData.currentUser;
+          saveUser();
+          updateUI();
+          showNotification('Аккаунт успешно создан!', 'success');
+          closeModal('registerModal');
+          renderCourses();
+          renderVideos();
+          renderPricing();
+          checkAchievements();
+        });
+      }
+      
+      // Форма подписки
+      const subscribeForm = document.getElementById('subscribeForm');
+      if (subscribeForm) {
+        subscribeForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (!appData.currentUser) {
+            showNotification('Войдите в систему для оформления подписки', 'error');
+            return;
+          }
+          showNotification('Обрабатываем платеж...', 'info');
+          setTimeout(() => {
+            appData.currentUser.hasPremium = true;
+            appData.currentUser.premiumSince = new Date().toISOString();
+            saveUser();
+            updateUI();
+            showNotification('Премиум подписка успешно активирована!', 'success');
+            closeModal('subscribeModal');
+            renderCourses();
+            renderVideos();
+            renderPricing();
+            checkAchievements();
+          }, 2000);
+        });
+      }
+      
+      // Закрытие модалок по клику на оверлей
+      document.querySelectorAll('.modal-overlay').forEach(overlay => {
+        overlay.addEventListener('click', (e) => {
+          if (e.target === overlay) {
+            if (overlay.id === 'videoModal') closeVideoModal();
+            else closeModal(overlay.id);
+          }
+        });
+      });
+      
+      // Закрытие по Escape
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          const openModal = document.querySelector('.modal-overlay[style*="display: flex"]');
+          if (openModal) {
+            if (openModal.id === 'videoModal') closeVideoModal();
+            else closeModal(openModal.id);
+          }
+        }
+      });
+    }
+
+    // ==================== ФУНКЦИИ ДЛЯ РАБОТЫ С КУРСАМИ ====================
+    function toggleCourse(courseId) {
+      const course = appData.coursesTemplate.find(c => c.id === courseId);
+      if (!course) return;
+      
+      if (course.premium && (!appData.currentUser || !appData.currentUser.hasPremium)) {
+        showModal('subscribeModal');
+        return;
+      }
+      if (!appData.currentUser) {
+        showModal('loginModal');
+        return;
+      }
+      
+      if (!appData.currentUser.coursesProgress) appData.currentUser.coursesProgress = initUserProgress();
+      if (!appData.currentUser.coursesProgress[courseId]) {
+        appData.currentUser.coursesProgress[courseId] = { progress: 0, completed: false };
+      }
+      
+      const userProgress = appData.currentUser.coursesProgress[courseId];
+      userProgress.completed = !userProgress.completed;
+      // При сбросе прогресс становится 0, а не случайным числом
+      userProgress.progress = userProgress.completed ? 100 : 0;
+      
+      if (userProgress.completed && appData.currentUser) {
+        appData.currentUser.streak = (appData.currentUser.streak || 0) + 1;
+      }
+      
+      renderCourses();
+      updateStats();
+      checkAchievements();
+      
+      if (document.getElementById('progress').style.display !== 'none') {
+        renderProgress();
+      }
+      
+      showNotification(
+        userProgress.completed 
+          ? `Курс "${course.title}" отмечен как завершенный!` 
+          : `Прогресс по курсу "${course.title}" сброшен`,
+        userProgress.completed ? 'success' : 'info'
+      );
+      
+      saveUser();
+    }
+
+    // ==================== ПРОЧИЕ ФУНКЦИИ ====================
+    function showSection(sectionId) {
+      const sections = ['home', 'courses', 'videos', 'subscription', 'about', 'progress'];
+      sections.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = 'none';
+      });
+      
+      const targetSection = document.getElementById(sectionId);
+      if (targetSection) {
+        targetSection.style.display = 'block';
+        if (sectionId === 'progress') renderProgress();
+      }
+      
+      document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+      
+      const navLink = Array.from(document.querySelectorAll('.nav-link')).find(link => {
+        const icon = link.querySelector('i');
+        return icon && (
+          (sectionId === 'home' && icon.classList.contains('fa-home')) ||
+          (sectionId === 'courses' && icon.classList.contains('fa-graduation-cap')) ||
+          (sectionId === 'videos' && icon.classList.contains('fa-play-circle')) ||
+          (sectionId === 'subscription' && icon.classList.contains('fa-crown')) ||
+          (sectionId === 'about' && icon.classList.contains('fa-info-circle')) ||
+          (sectionId === 'progress' && icon.classList.contains('fa-chart-line'))
+        );
+      });
+      
+      if (navLink) navLink.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openExternalLink(url, confirmMessage = null) {
+      if (confirmMessage) {
+        if (confirm(confirmMessage)) window.open(url, '_blank');
+      } else {
+        window.open(url, '_blank');
+      }
+    }
+
+    function startDemo() {
+      if (!appData.currentUser) {
+        appData.currentUser = {
+          name: "Демо пользователь",
+          email: "demo@example.com",
+          hasPremium: true,
+          streak: 1,
+          watchedVideos: [1, 2],
+          coursesProgress: {
+            1: { progress: 100, completed: true },
+            2: { progress: 80, completed: false },
+            3: { progress: 60, completed: false },
+            4: { progress: 40, completed: false },
+            5: { progress: 20, completed: false },
+            6: { progress: 0, completed: false }
+          },
+          isDemo: true
+        };
+        appData.users[appData.currentUser.email] = appData.currentUser;
+        saveUser();
+        updateUI();
+      }
+      showSection('courses');
+      showNotification('Демо-режим активирован!', 'success');
+    }
+
+    function logout() {
+      appData.currentUser = null;
+      localStorage.removeItem('devflow_current_user');
+      updateUI();
+      closeModal('profileModal');
+      showNotification('Вы успешно вышли из системы', 'info');
+      showSection('home');
+      renderCourses();
+      renderVideos();
+      renderPricing();
+    }
+
+    function filterCourses() {
+      const searchTerm = document.getElementById('courseSearch').value.toLowerCase();
+      document.querySelectorAll('.course-card').forEach(card => {
+        const title = card.querySelector('.course-title').textContent.toLowerCase();
+        const description = card.querySelector('.course-description').textContent.toLowerCase();
+        card.style.display = (title.includes(searchTerm) || description.includes(searchTerm)) ? 'flex' : 'none';
+      });
+    }
+
+    function showProfileTab(tabId) {
+      ['profileStats', 'profileSettings', 'profileAchievements'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = 'none';
+      });
+      
+      const targetTabId = 'profile' + tabId.charAt(0).toUpperCase() + tabId.slice(1);
+      const targetTab = document.getElementById(targetTabId);
+      if (targetTab) targetTab.style.display = 'block';
+      
+      document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+      
+      const tabButton = Array.from(document.querySelectorAll('.tab')).find(button => 
+        button.textContent.toLowerCase().includes(tabId)
+      );
+      if (tabButton) tabButton.classList.add('active');
+    }
+
+    function saveProfileSettings() {
+      if (!appData.currentUser) return;
+      const nameInput = document.getElementById('profileNameInput');
+      if (nameInput && nameInput.value.trim()) {
+        appData.currentUser.name = nameInput.value.trim();
+        saveUser();
+        updateUI();
+        showNotification('Настройки профиля сохранены', 'success');
+      }
+    }
+
+    // ==================== ЭФФЕКТЫ ====================
+    document.addEventListener('click', function(e) {
+      if (e.target.matches('.btn, .nav-link, .course-card, .video-card, .close-button, .tab, .user-avatar, .play-button, .video-control-btn')) {
+        const ripple = document.createElement('div');
+        ripple.classList.add('ripple');
+        const rect = e.target.getBoundingClientRect();
+        ripple.style.left = (e.clientX - rect.left) + 'px';
+        ripple.style.top = (e.clientY - rect.top) + 'px';
+        e.target.style.position = 'relative';
+        e.target.style.overflow = 'hidden';
+        e.target.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 600);
+      }
+    });
+
+    function createSparkles() {
+      const container = document.querySelector('.animated-bg');
+      if (!container) return;
+      for (let i = 0; i < 20; i++) {
+        const sparkle = document.createElement('div');
+        sparkle.classList.add('sparkle');
+        sparkle.style.left = Math.random() * 100 + '%';
+        sparkle.style.top = Math.random() * 100 + '%';
+        sparkle.style.animationDelay = Math.random() * 5 + 's';
+        container.appendChild(sparkle);
+      }
+    }
+  </script>
+</body>
+</html>
